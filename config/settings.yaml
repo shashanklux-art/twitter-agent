@@ -1,0 +1,128 @@
+# Twitter Growth Agent Configuration
+# ===================================
+
+account:
+  username: ""          # Your Twitter/X username
+  password: ""          # Your Twitter/X password
+  email: ""             # Email associated with account (for verification prompts)
+
+browser:
+  headless: true
+  slow_mo: 50           # ms between actions (human-like)
+  viewport_width: 1280
+  viewport_height: 900
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  session_file: "data/session.json"   # Persist login cookies
+
+# Rate limits — stay under the radar
+rate_limits:
+  tweets_per_day: 30
+  replies_per_day: 80
+  likes_per_day: 100
+  follows_per_day: 20
+  unfollows_per_day: 10
+  min_delay_between_actions_sec: 30
+  max_delay_between_actions_sec: 120
+  active_hours_start: 8     # UTC
+  active_hours_end: 22      # UTC
+
+# Strategy weights — A/B tested, algorithm-informed
+# Higher weight = more frequently selected
+strategies:
+  reply_guy:
+    weight: 40            # Highest priority — replies are 13.5x in algo
+    description: "Find relevant tweets and add valuable replies"
+    targets:
+      - "fintech regulation"
+      - "Luxembourg fund"
+      - "UCITS"
+      - "AIFMD"
+      - "CSSF"
+      - "fund compliance"
+      - "EU financial regulation"
+      - "MiCAR crypto"
+      - "ESG regulation"
+      - "private equity Luxembourg"
+    max_replies_per_session: 15
+
+  thought_leadership:
+    weight: 25
+    description: "Post original insights on Luxembourg financial regulation"
+    post_types:
+      - "insight"         # Short punchy take
+      - "thread"          # Deep-dive thread (3-8 tweets)
+      - "explainer"       # ELI5 of complex regulation
+    max_posts_per_session: 3
+
+  engagement_farming:
+    weight: 15
+    description: "Quote-tweet and comment on trending finance news"
+    topics:
+      - "fintech"
+      - "crypto regulation"
+      - "fund management"
+      - "banking regulation"
+      - "Luxembourg"
+    max_quotes_per_session: 5
+
+  community_building:
+    weight: 15
+    description: "Engage with target accounts — like, reply, build relationships"
+    target_accounts:
+      - "@ABOROVIK"       # Placeholder — add real target accounts
+      - "@CSSFlu"
+      - "@ALFILux"
+      - "@EsmaEU"
+    max_engagements_per_session: 10
+
+  newsjacking:
+    weight: 5
+    description: "Monitor breaking regulatory news, be first to comment"
+    keywords:
+      - "CSSF circular"
+      - "EU regulation adopted"
+      - "fund law amendment"
+      - "Luxembourg tax"
+
+# Algorithm-informed posting rules
+algo_rules:
+  # Always reply back to people who reply to your tweets (75x boost)
+  always_reply_back: true
+  # Avoid external links in tweets (algo penalizes them)
+  avoid_external_links: true
+  # Post images when possible (mild algo boost)
+  prefer_images: true
+  # Optimal thread length for dwell time
+  thread_min_length: 3
+  thread_max_length: 8
+  # Don't over-post — FeedbackFatigueScorer penalty
+  max_tweets_without_engagement: 5
+  # Early engagement window — engage with own tweets in first hour
+  self_engage_window_min: 60
+
+# Content generation
+content:
+  tone: "professional but accessible"
+  persona: "Luxembourg financial regulation expert"
+  topics:
+    - "UCITS fund structuring"
+    - "AIFMD compliance"
+    - "CSSF regulatory updates"
+    - "Luxembourg fund domiciliation"
+    - "EU sustainable finance (SFDR, Taxonomy)"
+    - "MiCAR crypto-asset regulation"
+    - "Transfer pricing in Luxembourg"
+    - "Private equity fund structures (SCSp, SCA)"
+    - "Depositary bank obligations"
+    - "Cross-border fund distribution"
+  max_tweet_length: 280
+  thread_tweet_length: 260  # Leave room for numbering
+
+# Analytics
+analytics:
+  db_path: "data/analytics.db"
+  track_impressions: true
+  track_followers: true
+  track_engagement_rate: true
+  ab_test_window_days: 7
+  report_interval_hours: 24
